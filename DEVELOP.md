@@ -21,18 +21,11 @@ Open http://localhost:3000.
 2. Add `<topic>` to `pages` in that folder's `meta.json`, in reading order.
 3. Add a `<Card>` for it to the section's `index.mdx`, in the same order.
 
-## Branches
-
-* The `main` branch is the [live] documentation.
-* The `develop` branch is the next release documentation.
-
-[live]: https://docs.kubernetic.com/
-
 ## Deployment
 
 The site is a static export (no server code), so it deploys straight to
 [Cloudflare Workers static assets] — no container, no Flux. GitHub Actions
-runs a type check and build on every push and PR; pushes to `main` also
+runs a type check and build on every PR and on `main`; pushes to `main` also
 deploy the build to https://docs.kubernetic.com/ via `wrangler deploy` (see
 `wrangler.jsonc`). PRs are built and type-checked but not previewed.
 

@@ -39,7 +39,7 @@ This repository is published at the [documentation page](http://docs.kubernetic.
 
 ## Reporting Issues
 
-To report issues you can go [here](https://github.com/harbur/kubernetic/issues)
+To report issues you can go [here](https://github.com/kubernetichq/kubernetic/issues)
 
 [Helm]: https://helm.sh/
 [ArgoCD]: https://argoproj.github.io/argo-cd/

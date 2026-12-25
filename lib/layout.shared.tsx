@@ -6,7 +6,7 @@ export function baseOptions(): BaseLayoutProps {
       title: 'Kubernetic',
       url: '/',
     },
-    githubUrl: 'https://github.com/harbur/kubernetic',
+    githubUrl: 'https://github.com/kubernetichq/kubernetic',
     links: [
       { text: 'Download', url: 'https://www.kubernetic.com', external: true },
     ],

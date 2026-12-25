@@ -5,7 +5,7 @@
   "description": "[Kubernetic](https://www.kubernetic.com): Supercharge your Kubernetes clusters.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harbur/kubernetic.git"
+    "url": "git+https://github.com/kubernetichq/docs.git"
   },
   "scripts": {
     "build": "next build",
