@@ -1,0 +1,49 @@
+---
+title: Editing and actions
+---
+
+Change any object from its page or its row. Kubernetic asks before it changes anything, and shows the exact change it is about to send.
+
+## Editing an Object
+
+1. Open the object and press **E**, or click **Edit**.
+2. Change the YAML. An object made with a form opens that form instead.
+3. Click **Save**.
+
+You can also edit in the **YAML** tab.
+
+## Running an Action
+
+Open the menu beside **Edit**, or press **A** on a row.
+
+![The actions of a Deployment: Terminal, Scale, Restart and Delete](./images/object-actions.webp)
+
+| Object | Actions |
+| --- | --- |
+| Deployment, StatefulSet | **Scale**, **Restart** |
+| DaemonSet | **Restart** |
+| CronJob | **Run now**, **Suspend**, **Resume** |
+| Node | **Cordon**, **Uncordon** |
+| Argo CD application | **Sync**, **Hard refresh** |
+| Flux resource | **Reconcile**, **Suspend**, **Resume** |
+
+Click **Show changes** in the confirmation to see the patch, or the object it creates.
+
+![The Restart confirmation, with the patch it sends](./images/action-confirm.webp)
+
+## Deleting an Object
+
+Press **#**, or choose **Delete** in its actions, and confirm. The objects it owns are deleted too.
+
+## Considerations
+
+- **GitOps**: what Flux or Argo CD manages goes back to what git says. Change it there.
+- **Two people at once**: if the object changed since you opened it, saving fails rather than overwrite the other change. Open it again and redo yours.
+- **Disabled actions**: Kubernetes doesn't allow you to do it, or your portal's access policies don't.
+
+## Best Practices
+
+- **Read the change first**: **Show changes** costs a click and shows exactly what is sent.
+- **Add your own actions**: if your team runs the same patch often, make it a button. See **[Views](/customizing/views)**.
+
+Next, see **[Secrets](/resources/secrets)**.

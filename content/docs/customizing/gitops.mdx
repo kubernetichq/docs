@@ -1,0 +1,55 @@
+---
+title: Keeping customizations in git
+---
+
+Pages, views, forms, profiles, themes and access policies are Kubernetes resources. Keep them in git and deploy them like the rest of your cluster.
+
+## For a Team
+
+1. Design the page, view or form in the Studio.
+2. Open its **YAML** and copy it to a file in your repository.
+3. Apply it to the hub, with Flux, Argo CD or `kubectl`:
+
+```sh
+kubectl apply -f checkout-page.yaml
+```
+
+The portal shows the change at once. To start from what you already have, export it:
+
+```sh
+kubectl get portal -o yaml
+```
+
+## On Your Machine
+
+Kubernetic keeps what you change in files, one per object, under `~/.kubernetic/store`:
+
+```txt
+~/.kubernetic/store/
+  pages/checkout.yaml
+  views/horizontalpodautoscalers.yaml
+```
+
+Edit a file, add one or remove one, and Kubernetic shows it in a few seconds. You can keep the folder in git, or point `store.path` at one that is.
+
+## Using Your Team's Pages on Your Machine
+
+If your team has the Portal edition, the desktop app can show its pages, views, forms, profiles and themes. Name the hub's kubeconfig context in your **[configuration](/reference/configuration)**:
+
+```yaml
+store:
+  hubs: [gke_example_europe-west1_hub]
+```
+
+What you change stays on your machine. The hub is never written to.
+
+## Considerations
+
+- **Studio and git at once**: if git manages an object, a change saved in the Studio is undone at the next sync. Change it in git.
+- **Built-in ones**: an object with the name of a built-in replaces it. Delete the object and the built-in is back.
+
+## Best Practices
+
+- **Review access like code**: profiles and access policies decide what people see, so have someone else read the change.
+
+For every field, see **[Custom resources](/reference/custom-resources)**.

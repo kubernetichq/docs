@@ -1,0 +1,70 @@
+---
+title: Troubleshooting
+---
+
+What to check when something doesn't work, by what you see on screen.
+
+## No Clusters on My Machine
+
+1. Run `kubectl config get-contexts` in a terminal. Kubernetic shows the same contexts.
+2. If `kubectl` finds them through `$KUBECONFIG`, make sure your login shell sets it: the desktop app doesn't read variables you set in one terminal.
+3. Or name the file in `kubeconfig.path`. See **[Configuration](/reference/configuration)**.
+
+## "Sign in required"
+
+The cluster's login expired. Click **Sign in**. If Kubernetic says there is no login command for your credential plugin, add one as in **[Signing in to clusters](/clusters/signing-in)**.
+
+## "Cluster unreachable"
+
+Kubernetic got no answer from the cluster's API server. Check your VPN and that `kubectl` reaches it. In the Portal edition, the hub has to reach it, not your machine: check `server` in its `Cluster`, and the firewall between the two.
+
+## "You don't have access"
+
+Kubernetes refused the request. Check what it allows you:
+
+```sh
+kubectl auth can-i list pods --namespace <namespace>
+```
+
+Ask the cluster's administrator for what is missing. In the Portal edition, see **[Giving your team access](/portal/access)**.
+
+## The Portal Is Empty After Signing In
+
+- **No pages at all**: the person may not read the portal's own resources, or the hub has access policies and none names them. Both are in **[Giving your team access](/portal/access)**.
+- **Pages with no data**: the person has no permissions in the clusters yet.
+
+## Google Shows an Error at Sign-in
+
+- **`redirect_uri_mismatch`**: the OAuth client's redirect URI has to be exactly `https://<hostname>/api/auth/callback`, for the hostname in `publicURL`.
+- **Your organization doesn't allow it**: the consent screen is **Internal**, and the account is from outside it.
+
+## "Past This Installation's Clusters"
+
+The portal reaches the hub and one more cluster without a license key: the oldest you registered. Remove one you don't need, or **[contact us](https://www.kubernetic.com/pricing)**.
+
+## Charts Have No Data
+
+1. Check that the cluster has a Prometheus connected, with **Set up monitoring** or **Monitoring** in its actions.
+2. Check that you may query it. See **[Connecting Prometheus](/clusters/monitoring)**.
+3. Check that Prometheus has the metrics: most charts need kube-state-metrics and the kubelet's.
+
+**CPU** and **Memory** columns are different: they need metrics-server.
+
+## A Page Broke After I Changed It
+
+Open it in the Studio and click **Reset to built-in**. If the Studio itself is what broke, delete your copy:
+
+- **On your machine**: remove its file from `~/.kubernetic/store/pages`.
+- **In the Portal edition**: `kubectl delete pages.portal.kubernetic.com <name>` on the hub.
+
+## Finding the Logs
+
+| How you run it | Where the log is |
+| --- | --- |
+| Desktop app on macOS | `~/Library/Logs/Kubernetic` |
+| Desktop app on Windows | `%LOCALAPPDATA%\Kubernetic\Logs` |
+| Desktop app on Linux | `~/.local/state/kubernetic` |
+| `kubernetic` command | The terminal it runs in |
+| Portal edition | `kubectl logs deployment/kubernetic --namespace kubernetic` |
+
+If this didn't help, see **[Support](/support)**.

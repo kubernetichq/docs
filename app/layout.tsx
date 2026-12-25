@@ -20,8 +20,14 @@ export const metadata: Metadata = {
     template: '%s | Kubernetic Docs',
   },
   description:
-    'Kubernetic is a desktop and in-cluster UI for Kubernetes: manage multiple clusters, Helm charts, logs, port forwarding and terminals from one place.',
-  keywords: ['Kubernetic', 'Kubernetes', 'Kubernetes UI', 'Helm', 'Documentation'],
+    'Documentation for Kubernetic, the Kubernetes-native developer portal: see, change and create every resource, on every cluster, for your desktop or your whole team.',
+  keywords: ['Kubernetic', 'Kubernetes', 'Kubernetes UI', 'developer portal', 'documentation'],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',

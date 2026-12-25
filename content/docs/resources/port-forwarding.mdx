@@ -1,0 +1,24 @@
+---
+title: Port forwarding
+---
+
+Forward a port of a pod, a Service or a workload to your own machine, as `kubectl port-forward` does. It is available when Kubernetic runs on your machine, not in the Portal edition.
+
+## Starting a Forward
+
+1. Open the object's actions, on its page or its row, and choose **Port forward**.
+2. Choose one of its ports, or **Other port…** to type one and to choose the local port.
+
+The top bar shows your forwards while any runs. Click **Open** there to open one in your browser.
+
+## Keeping It Going
+
+A forward to a Service or a workload moves to another ready pod when its own goes away, and keeps its local port. One that lost its connection tries again by itself. Click **Reconnect** to try at once, or **Stop** to end it.
+
+## Considerations
+
+- **Only your machine**: forwards listen on `127.0.0.1`.
+- **They end with Kubernetic**: a forward survives a reload of the page, not a restart of the app.
+- **Permissions**: you need `create` on `pods/portforward` in the namespace.
+
+Next, see **[Metrics](/resources/metrics)**.

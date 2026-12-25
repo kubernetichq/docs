@@ -1,0 +1,110 @@
+---
+title: Pages
+---
+
+A page is a grid of widgets: numbers, charts and tables, each with a query for the resources it shows. Make one for a team, a product, or a tool you run.
+
+## Creating a Page
+
+1. Click **New page** in the Studio, and give it a title and a name.
+2. Add widgets from the left: **Stat**, **Chart**, **Table** and others.
+3. Set each widget's query on the right: the resource type, the namespace, and what to match.
+4. Click **Save**.
+5. Add it to a sidebar: right-click yours and choose **Add page**, or edit a **[profile](/customizing/profiles)** for everyone.
+
+## A Page in YAML
+
+This page shows what runs in the `payments` namespace, in whichever clusters are picked in the top bar:
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: Page
+metadata:
+  name: checkout
+spec:
+  title: Checkout
+  description: What the checkout team runs, in every environment.
+  icon: rocket
+  widgets:
+    - id: pods-running
+      type: stat
+      title: Pods running
+      colSpan: 4
+      icon: box
+      showTotal: true
+      query:
+        cluster: "{{scope.cluster}}"
+        namespace: payments
+        group: ""
+        version: v1
+        resource: pods
+      where:
+        - { path: $status, op: eq, value: Running }
+    - id: by-status
+      type: chart
+      title: Pods by status
+      colSpan: 8
+      chart: bar
+      groupBy: $status
+      selectable: true
+      query:
+        cluster: "{{scope.cluster}}"
+        namespace: payments
+        group: ""
+        version: v1
+        resource: pods
+    - id: deployments
+      type: table
+      title: Deployments
+      colSpan: 12
+      search: true
+      rowClick: details
+      actions: [scale, restart]
+      query:
+        cluster: "{{scope.cluster}}"
+        namespace: payments
+        group: apps
+        version: v1
+        resource: deployments
+```
+
+## Which Widgets There Are
+
+| Widget | What it shows |
+| --- | --- |
+| `stat` | A number: how many objects match, or a sum |
+| `chart` | Objects counted by a field, such as their status |
+| `table` | A list, with the type's own columns unless you set others |
+| `cards` | A card for each object |
+| `timeseries` | A Prometheus query over time |
+| `capacity` | What is used against what there is |
+| `detail` | The object selected in a table |
+| `tree` | An object and what it manages |
+| `filter` | A choice that other widgets read |
+| `form` | A form, on the page itself |
+| `markdown` | Text |
+
+`colSpan` is a widget's width, in columns of a 12-column grid.
+
+## Following the Pickers
+
+Write `{{scope.cluster}}` for the cluster, and `{{scope.namespace ?? ''}}` for the namespace, and a widget follows the pickers in the top bar. `?? ''` means that no namespace picked is fine: it shows them all.
+
+Widgets can read each other too: `{{widgets.<id>.value}}` is a filter's choice, and `{{widgets.<id>.selectedRow}}` the row selected in a table.
+
+## Showing a Page Only Where It Applies
+
+`requires` names the types a page is about. The page stays out of the sidebar and search until a cluster has them:
+
+```yaml
+spec:
+  requires:
+    - { group: argoproj.io, resource: applications }
+```
+
+## Considerations
+
+- **Permissions**: a page shows each person what they may see. It gives access to nothing.
+- **Secrets**: a page can count and list Secrets, never show their values.
+
+For the full list of fields, see **[Custom resources](/reference/custom-resources)**. To change how one type looks everywhere, see **[Views](/customizing/views)**.

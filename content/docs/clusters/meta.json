@@ -1,0 +1,4 @@
+{
+  "title": "Clusters",
+  "pages": ["kubeconfig", "signing-in", "monitoring"]
+}

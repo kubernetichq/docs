@@ -1,0 +1,42 @@
+---
+title: Objects
+---
+
+Every object has a page, whatever its type, with the same header, tabs and actions. A custom resource you installed a minute ago has one too.
+
+![A Deployment's page: its status and usage, a summary, its pods and conditions](./images/object.webp)
+
+## What the Tabs Show
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | A summary, what it runs, and its conditions |
+| **Topology** | What manages it and what it manages |
+| **Metadata** | Labels, annotations and owners |
+| **Metrics** | CPU, memory and network over time |
+| **YAML** | The whole object, to read or edit |
+| **Events** | What Kubernetes reported about it |
+| **Logs** | The logs of the pods it runs |
+
+A type shows the tabs that make sense for it: a ConfigMap has no logs.
+
+## Looking Without Leaving the List
+
+1. Select a row, with a click or with **↑** and **↓**.
+2. Press **Space**. The object opens in a panel beside the list.
+3. Move to another row, and the panel follows.
+
+![A list with the details panel open beside it](./images/details-panel.webp)
+
+Press **F** to make the panel full screen, and **Esc** to close it.
+
+## Stepping Through Objects
+
+On an object's page, press **↑** and **↓** to go through the list you came from, in the order and with the filters it had. The top bar says where you are, such as `2 of 10`.
+
+## Considerations
+
+- **Status**: Kubernetic reads it from the object's own conditions, so custom resources that report conditions the usual way have one too.
+- **Where it is**: the pickers in the top bar show the object's cluster and namespace.
+
+Next, see **[Topology](/resources/topology)**.

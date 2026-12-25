@@ -1,0 +1,30 @@
+---
+title: Metrics
+---
+
+Kubernetic shows what your workloads use now, and how that changed over time beside the object it is about.
+
+## What They Use Now
+
+Lists of pods, workloads and nodes have **CPU** and **Memory** columns, and an object's header shows its total. Hover over a value to see its share of what the pods request, or of what a node can allocate.
+
+These come from metrics-server, as `kubectl top` does.
+
+## How It Changed
+
+Open the **Metrics** tab of a pod, a workload, a node or a namespace.
+
+![CPU, memory, throttling and network of a Deployment over the last hour](./images/metrics.webp)
+
+- **Time range**: press **M**, or use the picker in the top bar.
+- **Values**: click **Table** on a chart to read it as numbers.
+- **The query**: hover over a chart's title to see its PromQL and copy it.
+
+A workload's charts include the pods that earlier rollouts replaced.
+
+## Considerations
+
+- **History needs Prometheus**: connect it to the cluster first. See **[Connecting Prometheus](/clusters/monitoring)**.
+- **Databases and other tools**: the ones that export their own metrics, such as CloudNativePG, have more charts on their own pages.
+
+Next, see **[Editing and actions](/resources/editing)**.

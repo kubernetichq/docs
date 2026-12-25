@@ -1,0 +1,46 @@
+---
+title: Command line
+---
+
+`kubernetic` is one binary. Without a command it runs `serve`. To install it, see **[Command line and browser](/install/command-line)**.
+
+## kubernetic serve
+
+Serves Kubernetic: the pages, and the API behind them, whose documentation is at `/docs`.
+
+| Flag | What it does |
+| --- | --- |
+| `--token` | On your machine, answers only the browser that opens the link it prints |
+
+## kubernetic install
+
+Prepares the hub of a Portal edition from your terminal: it applies the resource types and creates a starting set of access policies, with you as a platform admin. It uses the current context of your kubeconfig, and asks before it changes anything.
+
+| Flag | What it does |
+| --- | --- |
+| `--admin <user>` | Who to make a platform admin. Default: you |
+| `--replace` | Also overwrites starting policies that someone edited |
+| `--yes` | Doesn't ask for confirmation |
+
+The policies are examples for made-up teams. Once they exist, whoever no policy names sees no pages, so edit them to match your teams. If you applied the resource types with `kubectl`, as in **[Installing with Helm](/portal/install)**, you don't need this command.
+
+## kubernetic github
+
+Serves GitHub's repositories and pull requests as a Kubernetes API. It runs in a cluster. See **[GitHub](/integrations/github)**.
+
+## kubernetic version
+
+Prints the version.
+
+## kubernetic licenses
+
+Prints Kubernetic's license, and those of the software it includes.
+
+## Environment Variables
+
+| Variable | What it does |
+| --- | --- |
+| `CONFIG_FILE` | The configuration file to read |
+| `KUBECONFIG` | The kubeconfig files to read, as for `kubectl` |
+
+For the settings, see **[Configuration](/reference/configuration)**.

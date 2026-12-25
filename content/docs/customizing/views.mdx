@@ -1,0 +1,67 @@
+---
+title: Views
+---
+
+A view says how one resource type looks everywhere: the columns of its list, and the summary, tabs and actions of its objects. A type without a view still works, with the columns `kubectl get` prints.
+
+![The Studio, editing the view of Deployments: its list above, an object's page below](./images/studio-view.webp)
+
+## Changing a View
+
+1. Open the type's list and press **S**.
+2. Under **Preview with**, choose an object to see your changes on.
+3. Click a column, a tab, a summary field or an action to change it, and **+** to add one.
+4. Click **Save**.
+
+## A View in YAML
+
+This view adds a column to the list of HorizontalPodAutoscalers, two fields to their summary, and an action:
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: View
+metadata:
+  name: horizontalpodautoscalers
+spec:
+  target: { group: autoscaling, resource: horizontalpodautoscalers }
+  icon: gauge
+  extraColumns:
+    - header: Last scaled
+      description: When it last changed the number of replicas.
+      path: status.lastScaleTime
+      format: age
+  summary:
+    - { header: Scales, template: "{{spec.scaleTargetRef.kind}}/{{spec.scaleTargetRef.name}}" }
+    - { header: Replicas, template: "{{status.currentReplicas ?? 0}} of {{spec.maxReplicas}}" }
+  actions:
+    - name: set-maximum
+      label: Set maximum
+      icon: scaling
+      inputs:
+        - { name: max, label: Maximum replicas, type: number, min: 1, max: 100, required: true, default: "{{spec.maxReplicas}}" }
+      patch:
+        spec:
+          maxReplicas: "{{inputs.max}}"
+```
+
+## Adding Columns
+
+`extraColumns` adds to the type's own columns, and is what you want most of the time: the list keeps following the type. `columns` replaces them all.
+
+Give a column a `path` to a field, or a `template` that combines several. `format` says how to show it: `text`, `mono`, `status`, `age`, `number`, `bytes`, `labels` or `link`. A column with a `priority` stays off until someone turns it on.
+
+## Adding Actions
+
+An action is a button that changes the object it is on. It has one of:
+
+- **`patch`**: a JSON merge patch applied to the object.
+- **`create`**: a new object made beside it, such as a Job from a CronJob.
+
+`inputs` are asked before it runs, and `when` limits it to objects that match. Every action asks for confirmation and can show the exact change first.
+
+## Considerations
+
+- **Actions run as whoever clicks them**: Kubernetes checks that person's permissions, not yours.
+- **`create` is limited**: only to the kinds your configuration allows, in the object's own namespace. On your machine those are Job and CloudNativePG's Backup. See **[Configuration](/reference/configuration)**.
+
+Next, see **[Forms](/customizing/forms)**.

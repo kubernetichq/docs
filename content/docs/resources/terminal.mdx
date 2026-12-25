@@ -1,0 +1,26 @@
+---
+title: Terminal
+---
+
+Open a shell in a running container, as `kubectl exec` does, in a panel that stays open while you move around.
+
+## Opening a Terminal
+
+1. Open a pod, or a workload that runs pods.
+2. Press **T**, or choose **Terminal** in its actions.
+3. If it has several pods or containers, choose one.
+
+![A shell open in the terminal panel, under the object's page](./images/terminal.webp)
+
+The shell is `bash` where the container has it, else `sh`.
+
+## Working with Several
+
+Each terminal is a tab in the panel. Go to another page or cluster and they keep running. Click **Collapse panel** to put them away, or **Full screen** to give them the window.
+
+## Considerations
+
+- **A shell is needed**: images without one, such as distroless ones, can't be opened.
+- **Permissions**: you need `create` on `pods/exec` in the namespace. The menu says so when you don't have it.
+
+Next, see **[Port forwarding](/resources/port-forwarding)**.

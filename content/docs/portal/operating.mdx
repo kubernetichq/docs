@@ -1,0 +1,77 @@
+---
+title: Running it in production
+---
+
+The portal keeps almost nothing of its own: its settings are the chart's values, and everything your team makes in it is a resource on the hub.
+
+## Changing the Configuration
+
+Everything under `config` in `values.yaml` is the portal's **[configuration](/reference/configuration)**. Change it and upgrade the release:
+
+```sh
+helm upgrade kubernetic oci://ghcr.io/kubernetichq/charts/kubernetic \
+  --version 5.1.1 --namespace kubernetic --values values.yaml
+```
+
+The running portal picks the change up within a minute or so. An invalid configuration is logged and the one in use is kept.
+
+## Keeping People Signed In
+
+A session lasts 12 hours. Change it with `config.auth.oidc.sessionMaxAge`.
+
+With a `sessionKey`, as in **[Installing with Helm](/portal/install)**, sessions survive a restart. They are kept encrypted in a Secret, and neither that Secret nor the key opens one without the user's own cookie. Without a `sessionKey`, every restart signs everyone out.
+
+## Allowing Actions That Create Objects
+
+Some actions create an object, such as **Run now** on a CronJob, which creates a Job. In the Portal edition you choose which kinds actions may create:
+
+```yaml
+config:
+  actions:
+    create:
+      - { group: batch, kind: Job }
+      - { group: postgresql.cnpg.io, kind: Backup }
+```
+
+RBAC objects, Secrets and ServiceAccounts are never allowed.
+
+## Monitoring the Portal
+
+Turn its metrics on, and add a `ServiceMonitor` if you run the Prometheus Operator:
+
+```yaml
+config:
+  metrics:
+    address: 0.0.0.0:9090
+serviceMonitor:
+  enabled: true
+```
+
+`kubernetic_cluster_phase{cluster, phase}` says how each registered cluster is doing. An alert for one that stopped answering:
+
+```yaml
+- alert: ClusterUnreachable
+  expr: kubernetic_cluster_phase{phase="Unreachable"} == 1
+  for: 5m
+```
+
+Metrics have a port and a Service of their own, so the route your team uses never exposes them.
+
+## Hearing About New Versions
+
+Set `config.updates.check: true` to check for a new version once a day. Only people with the Studio are told. The check sends the version, the edition and the platform, and no identifier.
+
+## Backing It Up
+
+What your team made is on the hub, in the `portal.kubernetic.com` types. To export it all:
+
+```sh
+kubectl get portal -o yaml > portal.yaml
+```
+
+## Best Practices
+
+- **Keep `values.yaml` in git**: without secrets in it, it is safe to share and review.
+- **Install from Flux or Argo CD**: the chart is an ordinary OCI chart, and an upgrade is then a pull request.
+
+Next, see **[Upgrading](/portal/upgrading)**.

@@ -1,0 +1,87 @@
+---
+title: Configuration
+---
+
+Kubernetic reads its settings from a file called `application.yaml`. On your machine it is optional: write only what you want to change.
+
+## Where to Put It
+
+| How you run Kubernetic | Where the settings go |
+| --- | --- |
+| The `kubernetic` command | `application.yaml` in the folder you start it from, or the file `$CONFIG_FILE` names |
+| The desktop app | The file `$CONFIG_FILE` names. On macOS and Linux, set the variable in your login shell |
+| The Portal edition | `config` in the chart's `values.yaml` |
+
+A change applies within 10 seconds, without a restart, except for `server.address`, `metrics.address` and `auth.mode`. A file with a mistake is logged and ignored, and the settings in use are kept.
+
+## On Your Machine
+
+These are the defaults:
+
+```yaml
+server:
+  address: 127.0.0.1:8080
+store:
+  name: local
+  path: ~/.kubernetic/store
+  hubs: []
+kubeconfig:
+  path: ""
+  logins:
+    gke-gcloud-auth-plugin: [gcloud, auth, login]
+  wsl:
+    enabled: true
+    distro: ""
+kubeAPI:
+  qps: 50
+  burst: 100
+fanOut:
+  timeout: 10s
+controllers:
+  clusterStatus:
+    interval: 30s
+metrics:
+  address: ""
+actions:
+  create:
+    - { group: batch, kind: Job }
+    - { group: postgresql.cnpg.io, kind: Backup }
+updates:
+  check: true
+```
+
+| Setting | What it does |
+| --- | --- |
+| `server.address` | Where to listen. On your machine, a loopback address only. The desktop app uses its own |
+| `store.path` | The folder that holds what you customize |
+| `store.hubs` | Kubeconfig contexts of your team's portal hubs, to show their pages and forms. See **[Keeping customizations in git](/customizing/gitops)** |
+| `kubeconfig.path` | The kubeconfig to read. Empty: `$KUBECONFIG`, else `~/.kube/config` |
+| `kubeconfig.logins` | The command that renews a login, by credential plugin. See **[Signing in to clusters](/clusters/signing-in)** |
+| `kubeconfig.wsl` | On Windows, whether to read a WSL distribution's kubeconfig too, and which. Empty: the default one |
+| `kubeAPI.qps`, `kubeAPI.burst` | How many requests a second to send each cluster, and how many at once above that |
+| `fanOut.timeout` | How long to wait for a cluster when a list spans several |
+| `controllers.clusterStatus.interval` | How often to check each cluster |
+| `metrics.address` | Where to serve Prometheus metrics. Empty: nowhere |
+| `actions.create` | The kinds an action may create. See **[Views](/customizing/views)** |
+| `updates.check` | Whether to check for a new version once a day |
+
+## In the Portal Edition
+
+The chart sets most of these for you. What it adds is how people sign in:
+
+| Setting | What it does |
+| --- | --- |
+| `hub.name` | What the hub is called in the portal. Default in the chart: `hub` |
+| `auth.oidc.clientID` | The OAuth client's ID |
+| `auth.oidc.publicURL` | Where people open the portal: HTTPS, with no path |
+| `auth.oidc.allowedDomains` | The Google Workspace domains that may sign in. Empty: any Google account |
+| `auth.oidc.sessionMaxAge` | How long a sign-in lasts. Default in the chart: `12h` |
+
+Secrets are never in this file. The chart passes the OAuth client secret and the session key from Kubernetes Secrets.
+
+## Considerations
+
+- **Unknown settings are errors**: a misspelled name stops Kubernetic from starting and says which one it is.
+- **Lists replace**: `actions.create` in your file replaces the default list, it doesn't add to it.
+
+For the chart's other settings, see **[Helm values](/reference/helm-values)**.

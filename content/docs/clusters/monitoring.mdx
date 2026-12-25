@@ -1,0 +1,69 @@
+---
+title: Connecting Prometheus
+---
+
+Kubernetic shows current CPU and memory from a cluster's metrics-server. To show history (the Metrics tabs, and the trends behind a page's numbers) it needs the cluster's Prometheus or Thanos.
+
+## Finding Prometheus
+
+1. Open the cluster from **Explore** in the sidebar.
+2. Open its actions, beside **Edit**, and choose **Set up monitoring**.
+3. Click **Find Prometheus**. Kubernetic looks for services that answer the Prometheus API, as you.
+4. Pick one and click **Save**.
+
+![The monitoring dialog with the Prometheus it found in the monitoring namespace](./images/monitoring.webp)
+
+If you just installed Prometheus, click **Look again**.
+
+## What You Need
+
+- **Permission to query**: `get` on `services/proxy` in Prometheus' namespace. Kubernetic sends queries through the cluster's API server, as you, so Prometheus needs no public address.
+- **On OpenShift**: the `cluster-monitoring-view` role. Queries go to the Thanos Querier's route with your token.
+
+A role that lets a team query a Prometheus in the `monitoring` namespace:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: query-prometheus
+  namespace: monitoring
+rules:
+  - apiGroups: [""]
+    resources: [services/proxy]
+    resourceNames: ["http:prometheus-k8s:http"]
+    verbs: [get]
+```
+
+`resourceNames` is `<scheme>:<service>:<port>`, with the service and port as the dialog shows them. Bind the role to your users or groups with a `RoleBinding`.
+
+## Using More Than One Prometheus
+
+A cluster can have several, such as the platform's and a database operator's own. They are a list on the cluster's `spec.metrics`, and one is the default:
+
+```yaml
+spec:
+  metrics:
+    - name: monitoring/prometheus-k8s
+      kind: prometheus
+      default: true
+      service:
+        namespace: monitoring
+        name: prometheus-k8s
+        port: http
+    - name: postgres/crunchy-prometheus
+      kind: prometheus
+      service:
+        namespace: postgres
+        name: crunchy-prometheus
+        port: "9090"
+```
+
+Built-in pages use the default. A page or view of your own can name another with `source`.
+
+## Considerations
+
+- **Who sees metrics**: anyone who may query a Prometheus can read everything in it, whatever namespaces they have.
+- **What the charts need**: the metrics a standard installation exports, from kube-state-metrics and the kubelet. A chart with no data says so.
+
+To chart your own queries, see **[Pages](/customizing/pages)**.

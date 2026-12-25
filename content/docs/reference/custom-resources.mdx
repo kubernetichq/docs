@@ -1,0 +1,132 @@
+---
+title: Custom resources
+---
+
+What you customize in Kubernetic is stored as Kubernetes resources of the group `portal.kubernetic.com`, version `v1alpha1`. They are cluster-scoped, on the hub. On your machine they are files with the same content.
+
+`kubectl get portal` lists them all.
+
+## Page
+
+A screen made of widgets. See **[Pages](/customizing/pages)**.
+
+| Field | What it is |
+| --- | --- |
+| `title`, `description`, `icon` | How it shows in the sidebar and the top bar |
+| `requires[]` | Types, as `group` and `resource`, that a cluster must have for the page to show |
+| `widgets[]` | The widgets, in order |
+
+Every widget has these:
+
+| Field | What it is |
+| --- | --- |
+| `id`, `type`, `title`, `description` | Its name on the page, its kind, and its heading |
+| `colSpan` | Its width, from 1 to 12 |
+| `requires[]` | As a page's, for this widget alone |
+| `hideWhenForbidden` | Hides it from people who may not read what it shows |
+
+These depend on the widget:
+
+| Field | Widgets | What it is |
+| --- | --- | --- |
+| `query` | most | `cluster`, `group`, `version`, `resource`, and optionally `namespace`, `labelSelector` and `where` |
+| `where[]` | `stat` | What to count: `path`, `op` and `value` |
+| `showTotal`, `sum`, `unit` | `stat` | Shows the total beside it, adds up a field instead of counting, and its unit |
+| `groupBy` | `chart`, `table` | The field to group by |
+| `chart` | `chart` | `bar` or `stacked` |
+| `selectable`, `filterBy` | `stat` and `chart`, `table` | Lets a click filter the tables that list the widget in `filterBy` |
+| `trend` | `stat`, `chart` | A Prometheus query drawn behind it |
+| `columns`, `actions`, `search`, `pageSize` | `table` | Columns to show instead of the type's own, the actions to offer, a search box, and its height in rows |
+| `rowClick` | `table` | `select` or `details` |
+
+`op` is one of `eq`, `neq`, `in`, `notin`, `exists` and `missing`.
+
+## View
+
+How a resource type looks. See **[Views](/customizing/views)**.
+
+| Field | What it is |
+| --- | --- |
+| `target` | The type, as `group` and `resource` |
+| `icon` | Its icon |
+| `extraColumns[]` | Columns added to the type's own |
+| `columns[]` | Columns that replace them |
+| `summary[]` | The fields of an object's summary |
+| `overview[]` | Widgets for its **Overview** tab |
+| `tabs[]` | Tabs of widgets, each with an `id` and a `label` |
+| `actions[]` | Buttons, with `name`, `label`, `icon`, `key`, `inputs`, `when`, and `patch` or `create` |
+| `topology` | What relates it to other types in the **Topology** tab |
+
+A column has a `header`, and a `path` or a `template`. Optionally: `description`, `format`, `align`, `link`, `priority` and `filterDefault`.
+
+## Form
+
+Questions, and the objects they create. See **[Forms](/customizing/forms)**.
+
+| Field | What it is |
+| --- | --- |
+| `title`, `description`, `icon`, `category` | How it shows on the **Self-service** page |
+| `target` | The type whose list offers it as its **New** button |
+| `fields[]` | What to ask: `name`, `label`, `type`, and optionally `required`, `default`, `placeholder`, `help`, `pattern`, `options`, `section`, `step` and others |
+| `steps[]` | Steps, each with a `name` and a `title` |
+| `cluster` | Where to create the objects, usually `{{values.cluster}}` |
+| `resources[]` | The manifests. `$when` leaves one out |
+
+## Profile
+
+A sidebar. See **[Profiles](/customizing/profiles)**.
+
+| Field | What it is |
+| --- | --- |
+| `displayName`, `description`, `icon` | How it shows in the profile menu |
+| `subjects[]` | Who it is for: `kind` is `User`, `Group` or `AccessPolicy` |
+| `default` | For whoever has no other |
+| `order` | Its place in the menu |
+| `sections[]` | A `title`, and `items` that each name a `page` |
+| `explore` | Shows the clusters under **Explore** |
+
+## Theme
+
+Colors. See **[Themes](/customizing/themes)** for its fields.
+
+## AccessPolicy
+
+What a group of people sees in the portal. It grants nothing in Kubernetes. See **[Giving your team access](/portal/access)**.
+
+| Field | What it is |
+| --- | --- |
+| `description` | What it is for |
+| `subjects[]` | Who it is for: `kind` is `User` or `Group` |
+| `rules[]` | Which actions to offer: `clusters`, `namespaces`, `apiGroups`, `resources` and `verbs` |
+| `ui.pages[]` | The pages to show, by name or with `*` |
+| `ui.studio` | Whether to show the Studio |
+
+## Cluster
+
+A cluster the portal reaches. See **[Registering clusters](/portal/registering-clusters)**.
+
+| Field | What it is |
+| --- | --- |
+| `displayName`, `region`, `environment`, `provider` | What it is and where |
+| `server`, `caData` | Its API server and certificate authority |
+| `metrics[]` | Its Prometheus servers. See **[Connecting Prometheus](/clusters/monitoring)** |
+| `status` | What the portal last found: `phase`, version, nodes, pods and `lastHeartbeat` |
+
+## Templates
+
+A value between `{{` and `}}` is filled in when it is used. `??` gives what to use when there is none.
+
+| Template | Where | What it is |
+| --- | --- | --- |
+| `{{scope.cluster}}`, `{{scope.namespace ?? ''}}` | Pages | What is picked in the top bar |
+| `{{widgets.<id>.value}}`, `{{widgets.<id>.selectedRow}}` | Pages | A filter's choice, a table's selected row |
+| `{{range.rate}}`, `{{range.step}}` | Prometheus queries | Intervals that suit the time range |
+| `{{metadata.name}}`, `{{spec.<field>}}` | Views | Fields of the object |
+| `{{inputs.<name>}}`, `{{now}}` | Actions | What was asked, and the time it runs |
+| `{{values.<name>}}` | Forms | What was entered |
+| `{{user.email}}` | Everywhere | Who is using it |
+
+## Considerations
+
+- **`v1alpha1`**: fields can still change between versions. The **[changelog](https://www.kubernetic.com/changelog)** says when they do.
+- **The best examples are the built-in ones**: open any screen in the Studio and choose **YAML**.

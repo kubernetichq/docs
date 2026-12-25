@@ -1,0 +1,66 @@
+---
+title: Registering clusters
+---
+
+A new portal has no clusters. The first person to sign in registers the hub, and then the others. Each one is a `Cluster` resource on the hub.
+
+## Registering the Hub
+
+1. Open the portal and sign in with an account that is a cluster admin on the hub. The **Welcome to Kubernetic** page opens.
+2. Fill in **Display name**, **Region**, **Environment** and **Provider**.
+3. Under **Monitoring**, click **Find Prometheus** to connect the hub's metrics, or skip it for now.
+4. Click **Register hub**.
+
+The button carries the hub's name, if you changed it.
+
+## Registering Another Cluster
+
+The cluster must accept your team's Google accounts, as GKE does, and the hub must be able to reach its API server.
+
+1. Get the address and the certificate authority from a kubeconfig that has the cluster:
+
+```sh
+kubectl config view --raw --minify --context <context> \
+  -o jsonpath='{.clusters[0].cluster.server}{"\n"}{.clusters[0].cluster.certificate-authority-data}{"\n"}'
+```
+
+2. In the portal, press **⌘K**, type `clusters` and choose the **Cluster** of `portal.kubernetic.com`.
+3. Click **+** (**Create from YAML**) in the top bar, and write the cluster:
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: Cluster
+metadata:
+  name: staging
+spec:
+  displayName: Staging (EU West)
+  provider: gke
+  region: europe-west1
+  environment: staging
+  server: https://203.0.113.10
+  caData: <certificate-authority-data>
+```
+
+4. Click **Create**. The cluster shows under **Explore** and in the cluster picker, and its phase turns to **Ready**.
+5. To connect its metrics, open the cluster, open its actions and choose **Set up monitoring**.
+
+You can also apply the same YAML to the hub with `kubectl` or from git.
+
+## What the Fields Mean
+
+| Field | What to write |
+| --- | --- |
+| `metadata.name` | The name your team uses for the cluster. It can't be changed later |
+| `displayName` | A friendlier name, shown beside it |
+| `environment` | `management`, `production`, `staging` or `development`. It sets the badge beside the cluster's name |
+| `provider` | `gke`, `eks`, `aks`, `kind` or `k3s` |
+| `server` | The API server's address |
+| `caData` | Its certificate authority, in base64. Leave it out if its certificate is publicly trusted |
+
+## Considerations
+
+- **The free allowance**: without a license key the portal reaches the hub and the oldest other cluster you registered. Another one is listed, and says that it is past the installation's clusters.
+- **Status**: the portal checks each cluster every 30 seconds, without signing in to it. **Unreachable** means the hub got no answer from `server`: check the address, the firewall and the authorized networks.
+- **Who may register**: anyone who may create `Cluster`s on the hub decides where your team's tokens are sent. Keep that to the platform team.
+
+Next, see **[Giving your team access](/portal/access)**.

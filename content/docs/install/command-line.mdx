@@ -1,0 +1,50 @@
+---
+title: Command line and browser
+---
+
+The `kubernetic` command is one binary that serves Kubernetic on your machine, to open in a browser. Use it on a system the desktop app doesn't run on, or if you prefer a browser.
+
+## Installing the Command
+
+Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** has a binary per system: `kubernetic-darwin-arm64`, `kubernetic-darwin-amd64`, `kubernetic-linux-amd64`, `kubernetic-linux-arm64`, `kubernetic-windows-amd64.exe` and `kubernetic-windows-arm64.exe`. `checksums.txt` lists their SHA-256 checksums.
+
+<Tabs items={['macOS', 'Linux']}>
+  <Tab value="macOS">
+
+```sh
+curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-darwin-arm64
+chmod +x kubernetic
+sudo mv kubernetic /usr/local/bin/
+```
+
+  </Tab>
+  <Tab value="Linux">
+
+```sh
+curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-linux-amd64
+chmod +x kubernetic
+sudo mv kubernetic /usr/local/bin/
+```
+
+  </Tab>
+</Tabs>
+
+## Running It
+
+1. Start it:
+
+```sh
+kubernetic
+```
+
+2. Open **http://127.0.0.1:8080**.
+
+It uses your kubeconfig, needs no configuration file, and stops with `Ctrl+C`.
+
+## Considerations
+
+- **Your machine only**: it listens on a loopback address and refuses any other. To share Kubernetic, install the **[Portal edition](/portal)**.
+- **Other users of the machine**: they can reach a loopback address too. Start it with `kubernetic serve --token` to print a link that only your browser can use.
+- **No tabs or windows**: those are the desktop app's. In a browser, use the browser's.
+
+To change the port or other settings, see **[Configuration](/reference/configuration)**.

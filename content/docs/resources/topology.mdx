@@ -1,0 +1,33 @@
+---
+title: Topology
+---
+
+The **Topology** tab draws an object with what manages it and everything it manages in turn. Use it to see what a Flux `Kustomization` applied, or which pod of a Deployment is failing.
+
+![The topology of a Flux Kustomization: what applied it on the left, what it applied on the right](./images/topology.webp)
+
+## Reading the Drawing
+
+- **Left to right**: what manages the object, the object itself with a dashed outline, then what it manages.
+- **Solid lines**: one object manages the other.
+- **Dashed lines**: traffic, from an `HTTPRoute` to its Services and from a Service to its pods. In a namespace's or a node's topology they lead to what it holds.
+- **Color**: the edge of each card is its status.
+
+## Moving Around
+
+Click an object to open its own topology. Click **+** beneath a card to unfold older versions, such as the ReplicaSets that earlier rollouts left.
+
+## What to Open It On
+
+- **A Deployment or StatefulSet**: its ReplicaSets and pods.
+- **A Flux Kustomization or HelmRelease**: every object it applied, and their pods.
+- **A Namespace**: everything in it that you may list.
+- **A Node**: the pods that run on it.
+- **A Service, Ingress or HTTPRoute**: where its traffic goes.
+
+## Considerations
+
+- **Your permissions apply**: objects you may not list are left out.
+- **One cluster at a time**: an object in another cluster, such as what a central Argo CD deployed, is in the application's **Resources** tab instead.
+
+Next, see **[Logs](/resources/logs)**.

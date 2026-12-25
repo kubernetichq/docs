@@ -1,0 +1,29 @@
+---
+title: Upgrading from 4.x
+---
+
+Kubernetic 5 is a rewrite. It reads the same kubeconfig, so your clusters are there when you open it, but screens and features differ from Kubernetic 4.
+
+## Upgrading the App
+
+On macOS, install the new app over the old one: it keeps the name `Kubernetic.app` and replaces it in place. On Windows and Linux, download the new app and remove the old one when you no longer need it.
+
+The desktop app needs no license.
+
+## What Changed
+
+| In Kubernetic 4 | In Kubernetic 5 |
+| --- | --- |
+| Switching between contexts | Every context is a cluster, and lists span all of them. Pick one with **C** |
+| Helm repositories, charts and releases | Not included. Flux `HelmRelease`s and Argo CD applications show as any resource does |
+| Pinned resources | **[Favorites](/navigating/sidebar)**, starred from the top bar |
+| Port forwarding | The same, from an object's actions. Forwards end when Kubernetic closes |
+| Team edition | The **[Portal edition](/portal)**, a new installation with its own chart |
+| Addons | **[Built-in pages](/integrations/built-in-pages)** that appear when a cluster has the tool |
+
+## Considerations
+
+- **Settings start fresh**: Kubernetic 5 does not read the preferences of Kubernetic 4.
+- **Team installations**: the old chart does not upgrade to the new one. Install the Portal edition beside it, then remove the old one.
+
+If something you relied on is missing, tell us through **[Support](/support)**.

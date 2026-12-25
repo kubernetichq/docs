@@ -13,10 +13,9 @@ function prose(markdown: string) {
     .replace(/<[^>]+>/g, ''); // jsx
 }
 
-// Placeholder pages ("Coming Soon...", near-empty pages) and the unfinished
-// clusters tutorials are kept out of search engines and the sitemap.
+// Placeholder pages ("Coming Soon...", near-empty pages) are kept out of search
+// engines and the sitemap.
 export async function isPlaceholder(page: Page) {
-  if (page.url.startsWith('/tutorials/clusters')) return true;
   const text = prose(await page.data.getText('processed')).trim();
   return text.split(/\s+/).filter(Boolean).length < 10 || /^coming soon/i.test(text);
 }
