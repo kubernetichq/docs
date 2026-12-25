@@ -6,9 +6,9 @@ The `kubernetic` command is one binary that serves Kubernetic on your machine, t
 
 ## Installing the Command
 
-Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** has a binary per system: `kubernetic-darwin-arm64`, `kubernetic-darwin-amd64`, `kubernetic-linux-amd64`, `kubernetic-linux-arm64`, `kubernetic-windows-amd64.exe` and `kubernetic-windows-arm64.exe`. `checksums.txt` lists their SHA-256 checksums.
+Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** has a binary for each system, and their SHA-256 checksums in `checksums.txt`.
 
-<Tabs items={['macOS', 'Linux']}>
+<Tabs items={['macOS', 'Windows', 'Linux']}>
   <Tab value="macOS">
 
 ```sh
@@ -16,6 +16,19 @@ curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/
 chmod +x kubernetic
 sudo mv kubernetic /usr/local/bin/
 ```
+
+On a Mac with an Intel processor, use `kubernetic-darwin-amd64`.
+
+  </Tab>
+  <Tab value="Windows">
+
+In PowerShell:
+
+```powershell
+curl.exe -fLo "$env:LOCALAPPDATA\Microsoft\WindowsApps\kubernetic.exe" https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-windows-amd64.exe
+```
+
+Windows finds commands in that folder by default. On Windows on Arm, use `kubernetic-windows-arm64.exe`.
 
   </Tab>
   <Tab value="Linux">
@@ -25,6 +38,8 @@ curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/
 chmod +x kubernetic
 sudo mv kubernetic /usr/local/bin/
 ```
+
+On an Arm machine, use `kubernetic-linux-arm64`.
 
   </Tab>
 </Tabs>
