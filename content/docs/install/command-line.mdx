@@ -6,18 +6,18 @@ The `kubernetic` command is one binary that serves Kubernetic on your machine, t
 
 ## Installing the Command
 
-Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** has a binary for each system, and their SHA-256 checksums in `checksums.txt`.
+Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** has a binary for each system, and their SHA-256 checksums in `checksums.txt`. These commands download the one for yours.
 
-<Tabs items={['macOS', 'Windows', 'Linux']}>
-  <Tab value="macOS">
+<Tabs items={['macOS and Linux', 'Windows']}>
+  <Tab value="macOS and Linux">
 
 ```sh
-curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-darwin-arm64
+OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+ARCH=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
+curl -fLo kubernetic "https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-$OS-$ARCH"
 chmod +x kubernetic
 sudo mv kubernetic /usr/local/bin/
 ```
-
-On a Mac with an Intel processor, use `kubernetic-darwin-amd64`.
 
   </Tab>
   <Tab value="Windows">
@@ -25,21 +25,11 @@ On a Mac with an Intel processor, use `kubernetic-darwin-amd64`.
 In PowerShell:
 
 ```powershell
-curl.exe -fLo "$env:LOCALAPPDATA\Microsoft\WindowsApps\kubernetic.exe" https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-windows-amd64.exe
+$arch = $env:PROCESSOR_ARCHITECTURE.ToLower()
+curl.exe -fLo "$env:LOCALAPPDATA\Microsoft\WindowsApps\kubernetic.exe" "https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-windows-$arch.exe"
 ```
 
-Windows finds commands in that folder by default. On Windows on Arm, use `kubernetic-windows-arm64.exe`.
-
-  </Tab>
-  <Tab value="Linux">
-
-```sh
-curl -fLo kubernetic https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-linux-amd64
-chmod +x kubernetic
-sudo mv kubernetic /usr/local/bin/
-```
-
-On an Arm machine, use `kubernetic-linux-arm64`.
+Windows finds commands in that folder by default.
 
   </Tab>
 </Tabs>
