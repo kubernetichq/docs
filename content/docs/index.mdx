@@ -1,41 +1,47 @@
 ---
-title: Overview
-description: "Kubernetic is a desktop and in-cluster UI for Kubernetes: manage multiple clusters, Helm charts, logs, port forwarding and terminals from one place."
+title: What is Kubernetic?
 ---
 
-[Kubernetic](https://www.kubernetic.com): Supercharge your clusters.
+Kubernetic is the Kubernetes-native developer portal: one place to see, change and create every Kubernetes resource, on every cluster, for your desktop or your whole team.
 
-![Deployment of nginx with 2 replicas \(version 1.10-alpine\)](./features/images/deployment.png)
+![The Overview page: how many clusters, nodes, namespaces and pods are up, and a card for each cluster](./images/overview.webp)
 
-## Features
+## Why Kubernetic?
 
-**Desktop edition**
+- **Every resource type**: Deployments, Secrets and any CustomResourceDefinition get a list, a page of their own, a topology and an editor, with nothing to set up.
+- **Every cluster at once**: a list spans all your clusters and namespaces, or the ones you pick, and changes on screen as the clusters do.
+- **Self-service**: forms create what a team needs, and show the exact manifests before anything is created.
+- **Yours to change**: pages, lists, forms, the sidebar and the theme are Kubernetes resources. Edit them in the Studio, or keep them in git.
+- **Your permissions, nothing more**: Kubernetic reaches each cluster as you. Kubernetes RBAC decides what you see and what you may do.
 
-* Supports desktop installation on Mac, Windows, Linux operating systems for a single user.
-* Can manage any Kubernetes cluster.
-* Support for multiple clusters.
-* Visualization of Resources with real-time updates, for specific or all namespaces.
-* Visualization of CustomResources and APIResources with real-time updates, for specific or all namespaces.
-* [Helm] 3 support, with the ability to manage private & pubic repositories, charts and releases.
-* Port forwarding of a workload (e.g. pod, deployment, daemonset) or service.
-* Log streaming of a workload or service.
-* Terminal shell of a workload or service.
-* User management.
-* CPU and Memory metrics visualization.
-* _Coming soon:_ Debug shell of a workload or service (bring your own image with debug tooling).
+## Which Edition Do I Need?
 
-**Team edition**
+Kubernetic comes in two editions of the same program.
 
-* Deployment on-site, with multiple users.
-* Single sign-on integration with authentication and authorization os user & groups.
-* Support for Operators, with Operator Lifecycle Management integration.
-* [ArgoCD] integration, with the ability to view and manage Applications.
-* _Coming Soon:_ [TektonCD] integration, with the ability to view and manage Pipelines.
+| | Desktop edition | Portal edition |
+| --- | --- | --- |
+| **Runs** | On your machine | In a cluster, shared by your team |
+| **Clusters** | Every context of your kubeconfig | The ones registered on it: up to 2 for free, more with a license key |
+| **Signs in with** | Your kubeconfig's credentials | Your team's identity provider |
+| **Installed in your clusters** | Nothing | The portal, in one of them (the hub) |
+| **License** | **[Open source (Apache 2.0)](https://github.com/kubernetichq/kubernetic/blob/main/LICENSE)** | **[Source available](https://github.com/kubernetichq/kubernetic/blob/main/ee/LICENSE)** |
+| **License key** | Not needed | Not needed up to 2 clusters |
 
-## Reporting Issues
+Start with the Desktop edition: it takes a minute and shows you everything on the clusters you already have.
 
-To report issues you can go [here](https://github.com/kubernetichq/kubernetic/issues)
+## Where to Start
 
-[Helm]: https://helm.sh/
-[ArgoCD]: https://argoproj.github.io/argo-cd/
-[TektonCD]: https://tekton.dev/
+<Cards>
+  <Card href="./install/desktop-app" title="Install the desktop app">
+    Download it for macOS, Windows or Linux
+  </Card>
+  <Card href="./navigating/finding-your-way" title="Find your way around">
+    The sidebar, the cluster and namespace pickers, and search
+  </Card>
+  <Card href="./portal/install" title="Set up the Portal edition">
+    Install Kubernetic in a cluster and share it with your team
+  </Card>
+  <Card href="./customizing/studio" title="Make it yours">
+    Change pages, lists and forms in the Studio
+  </Card>
+</Cards>

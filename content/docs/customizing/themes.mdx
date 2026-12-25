@@ -1,0 +1,50 @@
+---
+title: Themes
+---
+
+A theme sets Kubernetic's colors. Pick one of those that come with it, or make one with your own.
+
+## Choosing a Theme
+
+Open the user menu, choose **Theme**, and pick one. **Light theme** and **Dark theme** in the same menu switch between the two.
+
+## Making a Theme
+
+Start from a `preset` and change what you need. A primary color for light and dark is often enough:
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: Theme
+metadata:
+  name: example
+spec:
+  displayName: Example Inc.
+  description: Our brand colors.
+  preset: teal
+  surfaces: neutral
+  light: { primary: "#0f766e" }
+  dark: { primary: "#2dd4bf" }
+  radius: 0.5rem
+  default: true
+```
+
+1. Press **⌘K**, type `themes` and open the list.
+2. Click **+** (**Create from YAML**) in the top bar, and paste your theme.
+3. Click **Create**.
+
+`default: true` makes it the theme of everyone who hasn't picked another.
+
+## What You Can Set
+
+| Field | What it sets |
+| --- | --- |
+| `preset` | The colors to start from: `neutral`, `indigo`, `blue`, `violet`, `teal`, `green`, `orange` or `rose` |
+| `surfaces` | The preset for the backgrounds alone |
+| `light`, `dark` | Colors for each mode: `primary`, `primaryForeground`, `background`, `card`, `foreground`, `muted`, `mutedForeground`, `border` |
+| `radius` | How round corners are |
+
+## Best Practices
+
+- **Check both modes**: a color that reads well on white can be hard to read on black. Set `primary` for each.
+
+Next, see **[Keeping customizations in git](/customizing/gitops)**.

@@ -1,0 +1,109 @@
+---
+title: Giving your team access
+---
+
+Kubernetes RBAC decides what each person sees and does, in each cluster. The portal adds no permissions of its own, so what you grant here also holds for `kubectl`.
+
+## Letting People Use the Portal
+
+The portal reads its pages and settings from the hub as the person signed in. Everyone who uses it needs to read them. Without this, they sign in to an empty portal.
+
+1. Create the role on the hub:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubernetic-user
+rules:
+  - apiGroups: [portal.kubernetic.com]
+    resources: [clusters, pages, views, forms, profiles, themes, accesspolicies]
+    verbs: [get, list, watch]
+```
+
+2. Bind it to your team:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kubernetic-users
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kubernetic-user
+subjects:
+  - kind: User
+    apiGroup: rbac.authorization.k8s.io
+    name: dana@example.com
+```
+
+GKE knows people by their email address. To bind a Google Group instead, set up **[Google Groups for RBAC](https://cloud.google.com/kubernetes-engine/docs/how-to/google-groups-rbac)** in the cluster and use `kind: Group`.
+
+## Granting Access to Workloads
+
+In each cluster, bind roles as you would for `kubectl`. This lets someone change everything but RBAC in the `checkout` namespace:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: checkout-team
+  namespace: checkout
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+subjects:
+  - kind: User
+    apiGroup: rbac.authorization.k8s.io
+    name: dana@example.com
+```
+
+Someone who may not list namespaces can still type the name of theirs in the namespace picker.
+
+## Letting People Change the Portal
+
+Editing pages, views, forms, profiles and themes takes `create`, `update`, `patch` and `delete` on those types on the hub. Cluster admins have it. For anyone else, add those verbs to a role like the one above.
+
+## Hiding What a Team Doesn't Need
+
+An `AccessPolicy` chooses which pages a group sees and whether it has the Studio. It hides actions the group can't use, too.
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: AccessPolicy
+metadata:
+  name: team-checkout
+spec:
+  description: The checkout team works in its own namespace.
+  subjects:
+    - { kind: User, name: dana@example.com }
+  rules:
+    - clusters: ["*"]
+      namespaces: [checkout]
+      apiGroups: ["*"]
+      resources: ["*"]
+      verbs: ["*"]
+  ui:
+    pages: [home, self-service, workloads]
+    studio: false
+```
+
+- `rules` say what the portal offers. They do not grant anything: create the RBAC bindings as above.
+- `ui.pages` lists pages by name, or `"*"` for all of them.
+- `ui.studio` shows or hides the Studio.
+
+## Considerations
+
+- **Policies are optional**: while the hub has none, nothing is hidden from anyone.
+- **The first policy changes that**: once one exists, whoever no policy names sees no pages. Create one for the platform team, with `pages: ["*"]` and `studio: true`, before the others.
+- **A policy is not a lock**: it changes what the portal shows, not what Kubernetes allows. Use RBAC for anything that matters.
+
+## Best Practices
+
+- **Grant to groups**: people come and go, and a group keeps the bindings the same.
+- **Keep access in git**: RBAC and access policies are plain resources, and reviewing a change to them is worth it.
+- **Check as the person**: `kubectl auth can-i list pods --as dana@example.com --namespace checkout` says what Kubernetes will answer.
+
+For the sidebar each group gets, see **[Profiles](/customizing/profiles)**.

@@ -1,0 +1,31 @@
+---
+title: Logs
+---
+
+The **Logs** tab follows the logs of a pod, or of all the pods of a workload together, as they are written.
+
+![The logs of a Deployment's four pods, merged and searched](./images/logs.webp)
+
+## Following Logs
+
+1. Open a pod or a workload, such as a Deployment or a Job.
+2. Open the **Logs** tab. It starts with the last 1,000 lines and follows from there.
+3. Choose one pod under **Pod**, or a container under **Container**, to see only theirs.
+
+Scroll up to pause. Click **Jump to latest** to follow again.
+
+## Searching Logs
+
+1. Press **/** and type.
+2. Press **Enter** for the next match and **⇧Enter** for the previous one.
+3. Click **Only matching lines** to hide the rest.
+
+Click **Full screen** to give the log the whole window.
+
+## Considerations
+
+- **Up to 10 pods**: a workload with more shows the logs of the first 10 together. Choose any other under **Pod**.
+- **Search covers what is loaded**: the last 1,000 lines and what came since. For older logs, use your logging system.
+- **Permissions**: you need `get` on `pods/log` in the namespace.
+
+Next, see **[Terminal](/resources/terminal)**.

@@ -1,0 +1,33 @@
+---
+title: Setting up Google sign-in
+---
+
+Your team signs in to the portal with their Google accounts, through an OAuth client you create in Google Cloud. You need its ID and secret to install.
+
+## Creating the OAuth Client
+
+1. In the Google Cloud console, open the project the client should belong to.
+2. Set up the OAuth consent screen. With Google Workspace, choose **Internal**, so only your organization can sign in and Google asks for no verification.
+3. Create an OAuth client ID of type **Web application**.
+4. Add this authorized redirect URI, with your own hostname:
+
+```txt
+https://portal.example.com/api/auth/callback
+```
+
+5. Keep the client ID and the client secret for the next step.
+
+## What the Portal Asks For
+
+On their first sign-in, users are asked for their email, their profile and the `cloud-platform` scope. GKE needs that scope to accept a user's token, as it does for `gcloud`. The portal uses the token to call your clusters' API servers.
+
+## Choosing Who May Sign In
+
+`allowedDomains` in the installation's values lists the Google Workspace domains whose users may sign in. Leave it empty and any Google account can, though it sees nothing in your clusters until you grant it something.
+
+## Best Practices
+
+- **Set `allowedDomains`**: it keeps strangers off the portal, even if RBAC would stop them later.
+- **Use a client for the portal alone**: you can then rotate its secret or remove it without breaking anything else.
+
+Next, see **[Installing with Helm](/portal/install)**.

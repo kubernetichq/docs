@@ -1,0 +1,41 @@
+---
+title: Security
+---
+
+Kubernetic acts as you, with your credentials, and Kubernetes RBAC answers every request. This page says what that means for each edition, and what leaves your machine or your cluster.
+
+## Whose Credentials Are Used
+
+- **On your machine**: your kubeconfig's. Kubernetic does what `kubectl` would do with the same file.
+- **In the Portal edition**: those of whoever is signed in. The portal passes the person's token to the cluster, which verifies it. There is no shared admin account behind it.
+
+The portal's ServiceAccount may read the registered clusters and write their status, and update the one Secret that holds sessions. It is never used for a person's request.
+
+## What If the Hub Is Compromised
+
+Someone in control of the hub could misuse the tokens of the people signed in at that moment, within those people's own permissions and until the tokens expire. They could not make themselves an admin of your other clusters, because the hub holds nothing that would let them.
+
+## Where Tokens and Secrets Are Kept
+
+- **Sign-in tokens** stay on the portal's server. The browser only has a cookie it can't read from scripts.
+- **Stored sessions** are encrypted with a key that needs both the server's `sessionKey` and the person's cookie.
+- **Values of Secrets** are read only when someone opens a Secret's YAML or edits it. They are never in lists, pages or charts.
+- **Responses** are not cached on the server, and the browser is told not to store them.
+
+## Who Can Reach Kubernetic on Your Machine
+
+It listens on a loopback address only, and refuses requests that come from other websites. The desktop app also needs a token made anew at each start, which keeps other users of the same machine out. For the `kubernetic` command, `serve --token` does the same.
+
+## What Is Sent Outside
+
+One thing: the daily check for a new version, which sends the version, the edition and the platform to `www.kubernetic.com`. It carries no identifier. You can **[turn it off](/install/updating)**. In the Portal edition it is off unless you turn it on.
+
+## Verifying a Download
+
+The macOS and Windows apps are signed, and the macOS one is notarized by Apple. Each **[release](https://github.com/kubernetichq/kubernetic/releases/latest)** lists the SHA-256 checksums of its files.
+
+## Reporting a Vulnerability
+
+Please don't open a public issue. Follow the **[security policy](https://github.com/kubernetichq/kubernetic/security/policy)**.
+
+To set up permissions for your team, see **[Giving your team access](/portal/access)**.

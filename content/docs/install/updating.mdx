@@ -1,0 +1,38 @@
+---
+title: Updating
+---
+
+Kubernetic checks for a new version when it starts and once a day, and tells you in the sidebar, in the user menu and in **About Kubernetic**.
+
+## Installing an Update
+
+In the desktop app:
+
+1. Click **Update** in the notice.
+2. Wait for the download. The app checks that the new version is genuine before it replaces itself.
+3. The app restarts on the new version and shows **What's new** once.
+
+If you run the command in a browser, the notice links to the release notes. Download the new binary as you did the first time. For the Portal edition, see **[Upgrading](/portal/upgrading)**.
+
+## Checking Now
+
+Open the user menu at the bottom of the sidebar, choose **About Kubernetic**, and click **Check for updates**. On macOS, **Kubernetic > Check for Updates…** does the same.
+
+## Turning the Check Off
+
+Set this in your **[configuration](/reference/configuration)**:
+
+```yaml
+updates:
+  check: false
+```
+
+You can still check by hand.
+
+## Considerations
+
+- **What is sent**: the version, the edition and the platform. No identifier, and nothing about you or your clusters.
+- **Package managers**: if one installed the app, the notice tells you to update it there.
+- **Folders you can't write to**: the app can't replace itself there, so it offers the download instead.
+
+Every version's notes are in the **[changelog](https://www.kubernetic.com/changelog)**.

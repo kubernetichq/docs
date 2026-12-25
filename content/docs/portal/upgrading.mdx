@@ -1,0 +1,44 @@
+---
+title: Upgrading
+---
+
+The chart, the image and the resource types share one version. Upgrade them together.
+
+## Upgrading to a New Version
+
+1. Read the **[changelog](https://www.kubernetic.com/changelog)** for what changed.
+2. Apply the new version's resource types:
+
+```sh
+kubectl apply -f https://raw.githubusercontent.com/kubernetichq/kubernetic/v<version>/backend/manifests/crds/portal.kubernetic.com.yaml
+```
+
+3. Upgrade the chart:
+
+```sh
+helm upgrade kubernetic oci://ghcr.io/kubernetichq/charts/kubernetic \
+  --version <version> --namespace kubernetic --values values.yaml
+```
+
+Built-in pages, views, forms, profiles and themes come with the new version. The ones you customized stay as you made them.
+
+## Removing the Portal
+
+```sh
+helm uninstall kubernetic --namespace kubernetic
+```
+
+This leaves the resource types, and so everything your team made. Install again and it is all there.
+
+To remove that too, delete the resource types. **This deletes every page, view, form, profile, theme, access policy and registered cluster on the hub, and can't be undone.** Your clusters themselves are not touched.
+
+```sh
+kubectl delete -f https://raw.githubusercontent.com/kubernetichq/kubernetic/v<version>/backend/manifests/crds/portal.kubernetic.com.yaml
+```
+
+## Considerations
+
+- **Customized built-ins don't follow upgrades**: to take the new version of one, reset it in the Studio. See **[Studio](/customizing/studio)**.
+- **Signed-in users**: with a `sessionKey` they stay signed in through the upgrade.
+
+For everything the chart can set, see **[Helm values](/reference/helm-values)**.

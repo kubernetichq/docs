@@ -1,0 +1,57 @@
+---
+title: Desktop app
+---
+
+The desktop app is the quickest way to run Kubernetic. It reads the kubeconfig you already have, shows every context as a cluster, and installs nothing in them.
+
+## Installing the App
+
+Download the file for your system from the **[latest release](https://github.com/kubernetichq/kubernetic/releases/latest)**.
+
+<Tabs items={['macOS', 'Windows', 'Linux']}>
+  <Tab value="macOS">
+
+1. Download `Kubernetic-<version>.dmg`. The same file runs on Apple silicon and Intel.
+2. Open it and drag **Kubernetic** to **Applications**.
+3. Open **Kubernetic** from Applications.
+
+The app is signed and notarized, and needs macOS 11 or later.
+
+  </Tab>
+  <Tab value="Windows">
+
+1. Download `Kubernetic-<version>-windows-amd64.exe`, or `-windows-arm64.exe` for Windows on Arm.
+2. Move it to a folder you can write to, so it can update itself.
+3. Open it. There is no installer: the file is the app.
+
+The app is signed. It needs Microsoft's WebView2, which current versions of Windows include.
+
+  </Tab>
+  <Tab value="Linux">
+
+1. Download `Kubernetic-<version>-linux-amd64` or `-linux-arm64`.
+2. Make it executable and run it:
+
+```sh
+chmod +x Kubernetic-<version>-linux-amd64
+./Kubernetic-<version>-linux-amd64
+```
+
+The app needs GTK 4, WebKitGTK 6.0 and glibc 2.43, as in Ubuntu 26.04. On an older distribution, use the **[command line](/install/command-line)** and your browser instead.
+
+  </Tab>
+</Tabs>
+
+## First Start
+
+Kubernetic opens on the **Overview** page with the clusters of your kubeconfig. If a cluster's login has expired, it asks you to sign in to it first: click **Sign in**, or **Continue without signing in** to do it later.
+
+If you see no clusters, check where Kubernetic looks for them in **[Connecting your clusters](/clusters/kubeconfig)**.
+
+## Considerations
+
+- **It answers only its own window**: the app listens on your machine's loopback address, and every request needs a token made anew at each start.
+- **Your shell's settings**: opened from Finder or a Linux desktop, the app takes `PATH` and other missing variables, such as `KUBECONFIG`, from your login shell, so credential plugins work as in a terminal.
+- **WSL**: on Windows, the app also reads the kubeconfig of your default WSL distribution.
+
+Next, see **[Finding your way](/navigating/finding-your-way)**.

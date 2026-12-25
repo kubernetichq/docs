@@ -1,0 +1,39 @@
+---
+title: Signing in to clusters
+---
+
+When a cluster's login expires, Kubernetic says so where it happens and lets you sign in again from there. This is for Kubernetic on your machine, where it uses your kubeconfig's credentials.
+
+## Signing In
+
+1. Click **Sign in** beside the cluster. Kubernetic asks at startup, and wherever a cluster answers that your login expired.
+2. Sign in through the browser window that opens.
+3. Go back to Kubernetic. What failed loads again by itself.
+
+## Which Logins Work
+
+| Your cluster | What **Sign in** does |
+| --- | --- |
+| GKE, with `gke-gcloud-auth-plugin` | Runs `gcloud auth login` |
+| OpenShift, with a token from `oc login` | Signs in through OpenShift's web login and saves the new token to your kubeconfig |
+| Any other credential plugin | Runs the command you configure |
+
+## Adding a Login Command
+
+Map the credential plugin's name to the command that renews its login, in the **[configuration](/reference/configuration)**:
+
+```yaml
+kubeconfig:
+  logins:
+    aws: [aws, sso, login]
+    kubelogin: [az, login]
+```
+
+The name is that of the plugin's executable, as your kubeconfig has it under `users[].user.exec.command`.
+
+## Considerations
+
+- **Time limit**: a sign-in that isn't finished within 5 minutes is canceled. Click **Sign in** to start again.
+- **Client certificates**: a cluster you reach with a certificate has no login to renew. Get a new kubeconfig from its administrator.
+
+If a cluster fails for another reason, see **[Troubleshooting](/troubleshooting)**.

@@ -1,0 +1,4 @@
+{
+  "title": "Working with Resources",
+  "pages": ["lists", "objects", "topology", "logs", "terminal", "port-forwarding", "metrics", "editing", "secrets"]
+}

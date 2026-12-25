@@ -1,0 +1,55 @@
+---
+title: Profiles
+---
+
+A profile is a sidebar: which sections it has, and which pages are in each. Give every team one with what it works with.
+
+## Creating a Profile
+
+1. Open **Profiles** in the **Platform** profile, or click the name at the top of the sidebar and choose **Manage profiles**.
+2. Create a new one with its form.
+3. Give it a name, say who it is for, and add sections with their pages.
+4. Click **Create**.
+
+To change one, open it from the same page, or choose **Edit** in the menu at the top of the sidebar.
+
+## A Profile in YAML
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: Profile
+metadata:
+  name: checkout
+spec:
+  displayName: Checkout
+  description: What the checkout team works with.
+  icon: rocket
+  order: 5
+  subjects:
+    - { kind: Group, name: team-checkout }
+    - { kind: User, name: dana@example.com }
+  sections:
+    - title: Team
+      items:
+        - page: checkout
+        - page: self-service
+    - title: Platform
+      items:
+        - page: workloads
+        - page: events
+```
+
+## Who Gets Which Profile
+
+- `subjects` lists the users and groups a profile is for. It can also name an `AccessPolicy`, for everyone that policy is for. Without `subjects`, a profile is for everyone.
+- Someone with several profiles switches between them at the top of the sidebar, in the order of `order`.
+- Whoever has none gets the one with `default: true`.
+- `explore: true` adds the **Explore** section, with the clusters.
+
+## Considerations
+
+- **A profile hides nothing**: a page it leaves out can still be found with search. To hide pages, use an **[access policy](/portal/access)**.
+- **Everyone can still arrange theirs**: people move and hide entries for themselves, without changing the profile.
+- **Group names**: they are the groups the hub's API server knows a person by. If it reports none, name users.
+
+Next, see **[Themes](/customizing/themes)**.

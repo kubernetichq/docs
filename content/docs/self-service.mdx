@@ -1,0 +1,42 @@
+---
+title: Self-service
+---
+
+Forms create what a team needs, such as a web service, a namespace or a database, without writing YAML. The **Self-service** page lists the ones you can use.
+
+## Creating with a Form
+
+1. Open **Self-service** in the sidebar and choose what to create. **⌘K** finds forms too.
+2. Fill in the fields. Longer forms go a step at a time: click **Next**.
+3. Read the manifests beside the form. They change as you type, and are exactly what is created.
+4. Click **Create**.
+
+![The Web service form, with the Deployment and Service it creates shown beside it](./images/form.webp)
+
+Kubernetic creates the objects as you, in the cluster and namespace you chose, and opens what it made.
+
+## Changing What You Made
+
+Open the object and click **Edit**. If a form made it, the same form opens with its current values.
+
+## Which Forms Come with Kubernetic
+
+| For | Forms |
+| --- | --- |
+| Applications | **Web service** |
+| Platform | **Namespace** |
+| Storage | **Persistent volume** |
+| Delivery | **Argo CD application**, **Payments preview environment** (an example) |
+| Databases | **Postgres cluster**, **Postgres database**, **Postgres backup**, **Postgres backup schedule**, **Postgres connection pooler** |
+| Secrets | **External secret** |
+| Infrastructure | **Bucket** |
+| Monitoring | **Alert rule**, **Service monitor** |
+
+Most are for a tool your cluster must have: the database forms are for CloudNativePG, for example.
+
+## Considerations
+
+- **Permissions**: you need to be allowed to create each object the form makes.
+- **GitOps**: a form creates objects in the cluster directly. It doesn't write to git.
+
+To make one for your team, see **[Forms](/customizing/forms)**.

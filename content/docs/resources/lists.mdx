@@ -1,0 +1,44 @@
+---
+title: Lists
+---
+
+Every resource type has a list, across all the clusters and namespaces you picked. Its columns are the ones `kubectl get` prints, and rows change as the objects do.
+
+## Filtering a List
+
+- **By name**: press **/** and type.
+- **By a column**: click **Filters**, choose a column and tick the values you want.
+- **By label or annotation**: click **Filters**, then **Labels** or **Annotations**, choose a key and tick **Exists**, **Does not exist** or its values.
+
+![The Filters menu of a list, open on the clusters its rows are in](./images/filters.webp)
+
+What you ticked shows beside the search. Click a value's **×** to remove it, or choose **Reset to default** in the menu. Beside the title, `3/10` means that 3 of 10 rows match.
+
+## Grouping Rows
+
+Click **Group by** and choose a column, such as the cluster or the status. Each group has a header with its count. Click the header to fold it.
+
+## Choosing Columns
+
+Click **Columns** to show or hide them. Some are off until you turn them on, as with `kubectl get -o wide`. Under **Add a column**, tick a label or an annotation to show its value as a column.
+
+Click a column's header to sort by it.
+
+## Exporting a List
+
+Click **More actions** at the end of the toolbar:
+
+- **Download as** CSV, JSON, Markdown or YAML saves the rows you see, with the columns you see.
+- **Copy kubectl command** gives you the `kubectl get` for the same list.
+
+## Creating an Object
+
+Click **+** in the top bar and write its YAML, or use its form where it has one. See **[Self-service](/self-service)**.
+
+## Considerations
+
+- **Your settings stay**: columns and grouping are remembered per type, in your browser or app.
+- **CPU and memory**: these columns need metrics-server in the cluster.
+- **Columns for everyone**: to change a list for your whole team, edit its view. See **[Views](/customizing/views)**.
+
+Next, see **[Objects](/resources/objects)**.

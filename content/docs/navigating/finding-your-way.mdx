@@ -1,0 +1,36 @@
+---
+title: Finding your way
+---
+
+Every screen in Kubernetic has the same three parts: a sidebar to choose what to look at, a top bar to choose where, and the page itself.
+
+## What Is on Screen
+
+- **Sidebar**: the pages of your profile, your favorites and, under **Explore**, your clusters. Your user menu is at the bottom.
+- **Top bar**: the title of the screen, its actions, and the pickers for cluster, namespace and time range.
+- **Page**: numbers, charts and tables. Most of them open what they count.
+
+## Finding Anything
+
+Press **⌘K** (**Ctrl+K** on Windows and Linux), or click **Search**, and type a few letters. Search finds pages, the forms you can create with, clusters, and every resource type with its short name: `po`, `svc`, `hpa`.
+
+To find one object, open its type's list and type its name in the list's own search. Press **/** to jump there.
+
+## Going Deeper
+
+1. Click a number, a chart's title or a table's title on a page to open the full list behind it.
+2. Click an object's name to open it.
+3. Press **Esc** to go up a level, back to where you came from.
+
+To look at an object without leaving the list, select its row and press **Space**. The object opens in a panel beside the list, and follows the row you select.
+
+## Exploring a Cluster
+
+Click a cluster under **Explore** to see every resource type it serves, custom ones included, grouped by API group. Click a type for its list.
+
+## Considerations
+
+- **Live by default**: lists, objects and logs change as the cluster does. There is no refresh button because you don't need one.
+- **What you don't see**: pages for a tool, such as Argo CD, show in the sidebar only when one of your clusters has it.
+
+Next, see **[Clusters and namespaces](/navigating/clusters-and-namespaces)**.

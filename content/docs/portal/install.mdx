@@ -1,0 +1,102 @@
+---
+title: Installing with Helm
+---
+
+Install Kubernetic on the hub with its Helm chart. Have the OAuth client ID and secret from **[Setting up Google sign-in](/portal/google-sign-in)** at hand, and `kubectl` pointed at the hub.
+
+## Installing the Portal
+
+1. Create the portal's resource types. The chart leaves them out, so that a cluster admin can review them. Use the **[version](https://github.com/kubernetichq/kubernetic/releases/latest)** you are installing in the URL:
+
+```sh
+kubectl apply -f https://raw.githubusercontent.com/kubernetichq/kubernetic/v5.1.1/backend/manifests/crds/portal.kubernetic.com.yaml
+```
+
+2. Create the namespace, and a Secret with the OAuth client secret:
+
+```sh
+kubectl create namespace kubernetic
+kubectl create secret generic kubernetic-oidc --namespace kubernetic \
+  --from-literal=OIDC_CLIENT_SECRET=<client secret>
+```
+
+3. Create a key that keeps your team signed in when the portal restarts:
+
+```sh
+kubectl create secret generic kubernetic-session-key --namespace kubernetic \
+  --from-literal=OIDC_SESSION_KEY="$(openssl rand -base64 32)"
+```
+
+4. Write a `values.yaml`:
+
+```yaml
+config:
+  auth:
+    oidc:
+      clientID: 123456789-abc.apps.googleusercontent.com
+      publicURL: https://portal.example.com
+      allowedDomains: [example.com]
+clientSecret:
+  existingSecret: kubernetic-oidc
+sessionKey:
+  existingSecret: kubernetic-session-key
+ingress:
+  enabled: true
+  className: nginx
+  tlsSecret: portal-tls
+```
+
+`portal-tls` is a TLS Secret in the same namespace, with the certificate of your hostname. Leave `tlsSecret` out if your Ingress controller has its own.
+
+5. Install the chart, at the same version:
+
+```sh
+helm install kubernetic oci://ghcr.io/kubernetichq/charts/kubernetic \
+  --version 5.1.1 --namespace kubernetic --values values.yaml
+```
+
+6. Wait for it to be ready:
+
+```sh
+kubectl rollout status deployment/kubernetic --namespace kubernetic
+```
+
+7. Point your hostname at the Ingress controller, and open it in a browser. You should see the sign-in page.
+
+## Using a Gateway Instead of an Ingress
+
+Replace `ingress` in `values.yaml` with the Gateway the route attaches to:
+
+```yaml
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: gateway
+      namespace: gateway-system
+      sectionName: https
+```
+
+## Installing as a Namespace Admin
+
+The chart has one part that needs cluster admin rights: the ClusterRole, with its binding, that lets the portal read the registered clusters and write their status. If you only administer the namespace, ask a cluster admin to do step 1 and to apply this:
+
+```sh
+helm template kubernetic oci://ghcr.io/kubernetichq/charts/kubernetic \
+  --version 5.1.1 --namespace kubernetic --values values.yaml \
+  --show-only templates/clusterrole.yaml > clusterrole.yaml
+kubectl apply -f clusterrole.yaml
+```
+
+Then add this to `values.yaml` and install the rest yourself:
+
+```yaml
+rbac:
+  create: false
+```
+
+## Considerations
+
+- **Secrets stay out of `values.yaml`**: the chart can create them from `clientSecret.value` and `sessionKey.value`, but Helm then keeps a copy in the release's record.
+- **The hub's name**: the portal calls this cluster `hub`. To change that, set `config.hub.name` before you register it.
+
+If the page doesn't open or sign-in fails, see **[Troubleshooting](/troubleshooting)**. Otherwise, continue with **[Registering clusters](/portal/registering-clusters)**.

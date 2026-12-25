@@ -1,0 +1,97 @@
+---
+title: Forms
+---
+
+A form asks a few questions and creates the objects that answer them. Use one to give your team a paved road: a namespace with a quota, a service with sensible defaults, a database.
+
+![The Studio, editing the Web service form: its fields on the left, the form and its manifests in the middle](./images/studio-form.webp)
+
+## Creating a Form
+
+1. In the Studio, click **New form**, and give it a title and a name.
+2. Add the fields to ask for, with **+ Field**.
+3. Under **Creates**, write the manifests. `{{values.<field>}}` is what the user entered.
+4. Click **Preview** to fill it in and read the result.
+5. Click **Save**. It shows on the **Self-service** page.
+
+## A Form in YAML
+
+This form creates a namespace that belongs to a team, with a quota if they want one:
+
+```yaml
+apiVersion: portal.kubernetic.com/v1alpha1
+kind: Form
+metadata:
+  name: team-namespace
+spec:
+  title: Team namespace
+  description: A namespace with a quota, owned by your team.
+  icon: folder
+  category: Platform
+  cluster: "{{values.cluster}}"
+  fields:
+    - { name: cluster, label: Cluster, type: cluster, required: true }
+    - name: name
+      label: Name
+      type: text
+      required: true
+      autofocus: true
+      pattern: "^[a-z]([-a-z0-9]{0,40}[a-z0-9])?$"
+      patternMessage: Lowercase letters, digits and dashes.
+    - { name: team, label: Team, type: select, options: [checkout, search, storefront], required: true }
+    - { name: limited, label: Limit CPU and memory, type: boolean, default: true }
+  resources:
+    - apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: "{{values.name}}"
+        labels: { team: "{{values.team}}" }
+        annotations: { owner: "{{user.email}}" }
+    - $when: "{{values.limited}}"
+      apiVersion: v1
+      kind: ResourceQuota
+      metadata:
+        name: default
+        namespace: "{{values.name}}"
+      spec:
+        hard: { requests.cpu: "4", requests.memory: 8Gi }
+```
+
+- `cluster` says where the objects go.
+- `$when` leaves an object out unless its value is true.
+- `{{user.email}}` is who is filling in the form.
+
+## Which Fields There Are
+
+| Type | What it asks for |
+| --- | --- |
+| `text`, `textarea`, `number` | A value, checked with `pattern`, `min` and `max` |
+| `boolean` | On or off |
+| `select` | One of `options`, or of a list read from the cluster with `optionsFrom` |
+| `cluster`, `namespace` | Where to create it, starting from the pickers in the top bar |
+| `keyvalue` | Pairs, for labels and annotations |
+| `list` | Several items, each with fields of its own |
+| `icon` | An icon |
+
+Group fields under a heading with `section`. For a long form, list `steps` and give each field a `step`: people go through it a step at a time.
+
+## Replacing the New Button
+
+Set `target` to a type, and that type's list offers the form as its **New** button:
+
+```yaml
+spec:
+  target: { group: "", resource: namespaces }
+```
+
+## Considerations
+
+- **Editing later**: objects made by a form open that form again when someone clicks **Edit**. Kubernetic marks them with the `portal.kubernetic.com/form` annotation.
+- **Permissions**: people need to be allowed to create every object the form makes. The form doesn't lend them yours.
+
+## Best Practices
+
+- **Ask little**: put a sensible `default` on every field you can, and leave out what nobody changes.
+- **Say what is wrong**: a `patternMessage` in plain words saves a question to your team.
+
+Next, see **[Profiles](/customizing/profiles)**.

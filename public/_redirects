@@ -1,7 +1,54 @@
-# URLs from the old VuePress site stay reachable: it served every page as
-# /page.html, and "Generic" features lived under crosssections-features.
+# The site was rewritten for Kubernetic 5. Its 4.x pages, and the .html ones of
+# the VuePress site before, lead to what covers the same thing now, or the
+# nearest. The first rule that matches wins.
+
+# VuePress: every page was /page.html.
 /index.html / 301
 /*/index.html /:splat 301
-/features/crosssections-features/*.html /features/general/:splat 301
-/features/crosssections-features/* /features/general/:splat 301
 /*.html /:splat 301
+
+# Installation
+/changelog https://www.kubernetic.com/changelog 301
+/installation/desktop /install/desktop-app 301
+/installation/team /portal/install 301
+/installation /install 301
+/installation/* /install 301
+/next-steps /navigating/finding-your-way 301
+/setup-cluster /clusters/kubeconfig 301
+/setup-cluster/* /clusters/kubeconfig 301
+
+# Features ("Generic" ones lived under crosssections-features, then general)
+/features/crosssections-features/create /self-service 301
+/features/crosssections-features/filterlogs /resources/logs 301
+/features/crosssections-features/portforwarding /resources/port-forwarding 301
+/features/crosssections-features/search /navigating/finding-your-way 301
+/features/crosssections-features/terminal /resources/terminal 301
+/features/general/create /self-service 301
+/features/general/filterlogs /resources/logs 301
+/features/general/portforwarding /resources/port-forwarding 301
+/features/general/search /navigating/finding-your-way 301
+/features/general/terminal /resources/terminal 301
+/features/configuration/secrets /resources/secrets 301
+/features/settings/contexts /clusters/kubeconfig 301
+/features/settings/namespaces /navigating/clusters-and-namespaces 301
+/features/settings/addons /integrations/built-in-pages 301
+/features/settings/repositories /integrations/built-in-pages 301
+/features/settings/* /reference/configuration 301
+/features/applications /integrations/built-in-pages 301
+/features/applications/* /integrations/built-in-pages 301
+/features/team/argocd /integrations/built-in-pages 301
+/features/team/tekton /integrations/built-in-pages 301
+/features/team/config /reference/configuration 301
+/features/team /portal 301
+/features/team/* /portal 301
+/features/user-management /portal/access 301
+/features/user-management/* /portal/access 301
+/features /resources 301
+/features/* /resources 301
+
+# Tutorials, which are gone: Kubernetic's own page on the subject.
+/tutorials/configuration/secrets /resources/secrets 301
+/tutorials/clusters /clusters/kubeconfig 301
+/tutorials/clusters/* /clusters/kubeconfig 301
+/tutorials /resources 301
+/tutorials/* /resources 301

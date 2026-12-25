@@ -1,0 +1,44 @@
+---
+title: Built-in pages
+---
+
+Kubernetic comes with pages for the tools many clusters run. There is nothing to turn on: a page appears as soon as one of your clusters has the tool.
+
+![The Argo CD page: how many applications are out of sync or degraded, and a table of them all](./images/argocd.webp)
+
+## Which Tools Have a Page
+
+| For | Page | What it covers |
+| --- | --- | --- |
+| Delivery | **Argo CD** | Applications, their health and sync status |
+| | **Flux** | Kustomizations, HelmReleases, sources and image automation |
+| | **GitHub** | Repositories and pull requests, once you **[set it up](/integrations/github)** |
+| Networking | **Gateway** | Gateway API, and Envoy Gateway's policies |
+| | **Traefik** | Routes and middlewares |
+| | **Istio** | Traffic and security resources |
+| | **Calico**, **Cilium** | Network policies and the network's own state |
+| Security | **Certificates** | cert-manager's certificates, requests and issuers |
+| | **External Secrets** | External secrets and the stores they come from |
+| | **Kyverno** | Policies and their reports |
+| Data | **Postgres** | CloudNativePG clusters, backups and poolers |
+| | **Crunchy Postgres** | Crunchy Postgres for Kubernetes clusters |
+| | **Snapshots** | CSI volume snapshots |
+| Infrastructure | **Crossplane** | Compositions, providers and what they manage |
+| | **Autoscaling** | Horizontal and vertical pod autoscalers |
+| | **Monitoring** | Prometheus Operator and Grafana Operator resources |
+
+They are in the **Platform** profile. Search finds them from any.
+
+## What About Other Tools
+
+Every custom resource has a list and a page of its own, with the columns its author chose for `kubectl get`. Find it with **⌘K**, or under **Explore** in the cluster that has it.
+
+To give it more, add a **[view](/customizing/views)** for its type and a **[page](/customizing/pages)** for the tool.
+
+## Considerations
+
+- **A missing page**: check that a cluster has the tool's resource types, with `kubectl api-resources`, and that you may list them.
+- **Charts**: a tool's charts need its metrics in the cluster's Prometheus. See **[Connecting Prometheus](/clusters/monitoring)**.
+- **Helm**: Kubernetic has no screens for Helm repositories or releases. What a chart installs shows as any other resource.
+
+Next, see **[GitHub](/integrations/github)**.

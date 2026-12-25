@@ -1,46 +1,17 @@
-# Introduction
+# Kubernetic documentation
 
-[Kubernetic](https://www.kubernetic.com): Supercharge your Kubernetes clusters.
+The documentation of [Kubernetic](https://www.kubernetic.com), the
+Kubernetes-native developer portal, published at
+[docs.kubernetic.com](https://docs.kubernetic.com) from the `main` branch.
 
-![Deployment of nginx with 2 replicas \(version 1.10-alpine\)](content/docs/features/images/deployment.png)
+Kubernetic itself is at
+[kubernetichq/kubernetic](https://github.com/kubernetichq/kubernetic).
 
-## Features
+## Contributing
 
-**Desktop edition**
+Something wrong or missing? Open an issue or a pull request here. The pages are
+MDX files under `content/docs/`. [DEVELOP.md](DEVELOP.md) says how to run the
+site and how a page is written.
 
-* Supports desktop installation on Mac, Windows, Linux operating systems for a single user.
-* Can manage any Kubernetes cluster.
-* Support for multiple clusters.
-* Visualization of Resources with real-time updates, for specific or all namespaces.
-* Visualization of CustomResources and APIResources with real-time updates, for specific or all namespaces.
-* [Helm] 3 support, with the ability to manage private & pubic repositories, charts and releases.
-* Port forwarding of a workload (e.g. pod, deployment, daemonset) or service.
-* Log streaming of a workload or service.
-* Terminal shell of a workload or service.
-* User management.
-* CPU and Memory metrics visualization.
-* _Coming soon:_ Debug shell of a workload or service (bring your own image with debug tooling).
-
-**Team edition**
-
-* Deployment on-site, with multiple users.
-* Single sign-on integration with authentication and authorization os user & groups.
-* Support for Operators, with Operator Lifecycle Management integration.
-* [ArgoCD] integration, with the ability to view and manage Applications.
-* _Coming Soon:_ [TektonCD] integration, with the ability to view and manage Pipelines.
-
-# Download
-
-To download the client go [here](https://kubernetic.com)
-
-# Documentation
-
-This repository is published at the [documentation page](http://docs.kubernetic.com/) from the `main` branch. See [DEVELOP.md](DEVELOP.md) to work on it.
-
-## Reporting Issues
-
-To report issues you can go [here](https://github.com/kubernetichq/kubernetic/issues)
-
-[Helm]: https://helm.sh/
-[ArgoCD]: https://argoproj.github.io/argo-cd/
-[TektonCD]: https://tekton.dev/
+For a problem with Kubernetic, not its documentation, use
+[its own issues](https://github.com/kubernetichq/kubernetic/issues).

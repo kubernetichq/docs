@@ -1,0 +1,35 @@
+---
+title: How it works and what you need
+---
+
+The Portal edition runs in one of your clusters and serves Kubernetic to your whole team. Everyone signs in with their own account, and sees what Kubernetes lets that account see.
+
+## How It Works
+
+- **The hub** is the cluster it runs in. It holds the portal's own resources: pages, views, forms, profiles, and the list of registered clusters.
+- **Every request is the user's own.** The portal sends the token of whoever is signed in to the cluster's API server. The cluster checks that token and applies its RBAC.
+- **The portal has no admin rights.** Its own ServiceAccount may only read the registered clusters and write their status.
+- **Nothing is installed in the other clusters.**
+
+## What You Need
+
+| | Why |
+| --- | --- |
+| A GKE cluster to be the hub | GKE accepts the Google accounts your team signs in with |
+| Cluster admin rights on it, once | To create the portal's resource types and a ClusterRole |
+| A Google Cloud project where you can create an OAuth client | For sign-in |
+| A hostname with a TLS certificate, such as `portal.example.com` | Sign-in works over HTTPS only |
+| An Ingress controller or a Gateway | To route that hostname to the portal |
+| Helm and `kubectl` | To install it |
+
+## How Many Clusters
+
+An installation reaches 2 clusters for free: the hub and one more. To reach more, **[contact us](https://www.kubernetic.com/pricing)**. The Desktop edition has no limit.
+
+## Considerations
+
+- **Google is the only identity provider for now**: each cluster you register has to accept Google accounts, as GKE does.
+- **One replica**: the portal runs as a single pod. Restarting it takes a few seconds.
+- **Trying it out first**: the desktop app shows the same pages on the clusters you already have.
+
+Next, see **[Setting up Google sign-in](/portal/google-sign-in)**.

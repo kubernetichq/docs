@@ -1,0 +1,42 @@
+---
+title: Studio
+---
+
+Every screen in Kubernetic is a resource you can edit: the pages, the lists and the forms. The Studio is where you edit them, on the real thing with your own data.
+
+![The Studio, editing the Workloads page: widgets to add on the left, the page in the middle, its settings on the right](./images/studio-page.webp)
+
+## Opening the Studio
+
+- **For the screen you are on**: press **S**, or choose **Open in Studio** in the **…** menu beside the title.
+- **For everything**: open **Studio** in the **Platform** profile. It lists all pages, views and forms.
+
+## Changing a Screen
+
+1. Open it in the Studio.
+2. Click a part of it to change its settings on the right. Drag parts to move them, and click what's on the left to add more.
+3. Click **Preview** to try it.
+4. Click **Save**.
+
+**Design**, **Preview** and **YAML** show the same resource. Whatever you can't find in the design, you can write in the YAML.
+
+## Creating a New One
+
+Click **New page** in the Studio, or **New view** and **New form** for the others. On a list without a view, choose **Create view** in its **…** menu.
+
+## Going Back to the Original
+
+The screens that come with Kubernetic are built in. Saving a change to one keeps a customized copy, and the original stays underneath. Click **Reset to built-in** to delete your copy and get the original back.
+
+## Considerations
+
+- **Who sees a change**: on your machine, only you. In the Portal edition, everyone, as soon as you save.
+- **Who may change things**: in the Portal edition, whoever Kubernetes allows to on the hub. See **[Giving your team access](/portal/access)**.
+- **After an upgrade**: customized screens stay as you made them, and don't get what the new version changed in the original.
+
+## Best Practices
+
+- **Add rather than change**: a page of your own never falls behind a new version. Customize a built-in one when you want it different for everyone.
+- **Try it on your machine**: build a page in the desktop app, copy its YAML, and create it in your team's portal when it is ready.
+
+Next, see **[Pages](/customizing/pages)**.

@@ -1,0 +1,43 @@
+---
+title: Helm values
+---
+
+The Portal edition's chart is `oci://ghcr.io/kubernetichq/charts/kubernetic`. Its version is Kubernetic's own: chart 5.1.1 runs version 5.1.1.
+
+## Seeing Every Value
+
+```sh
+helm show values oci://ghcr.io/kubernetichq/charts/kubernetic --version 5.1.1
+```
+
+## Values You Have to Set
+
+| Value | What it is |
+| --- | --- |
+| `config.auth.oidc.clientID` | The OAuth client's ID |
+| `config.auth.oidc.publicURL` | The portal's address, such as `https://portal.example.com` |
+| `clientSecret.existingSecret` or `clientSecret.value` | The OAuth client's secret |
+
+## Other Values
+
+| Value | Default | What it does |
+| --- | --- | --- |
+| `config` | | The portal's **[configuration](/reference/configuration)**, as it is |
+| `clientSecret.key` | `OIDC_CLIENT_SECRET` | The key in the Secret that holds the client secret |
+| `sessionKey.existingSecret`, `sessionKey.value` | none | Keeps people signed in when the portal restarts. 32 characters or more |
+| `sessionKey.key` | `OIDC_SESSION_KEY` | The key in the Secret that holds the session key |
+| `rbac.create` | `true` | Whether to create the ClusterRole and its binding |
+| `ingress.enabled` | `false` | Creates an Ingress for the host of `publicURL` |
+| `ingress.className`, `ingress.annotations`, `ingress.tlsSecret` | none | The Ingress' class, annotations and certificate |
+| `httpRoute.enabled` | `false` | Creates an HTTPRoute instead |
+| `httpRoute.parentRefs`, `httpRoute.annotations` | none | The Gateways it attaches to, and its annotations |
+| `serviceMonitor.enabled` | `false` | Creates a ServiceMonitor. Needs `config.metrics.address` |
+| `serviceMonitor.labels`, `serviceMonitor.interval` | none, `30s` | Its labels, and how often to scrape |
+| `service.type`, `service.port` | `ClusterIP`, `80` | The portal's Service |
+| `image.repository`, `image.tag`, `image.pullPolicy` | the chart's version | The image to run |
+| `imagePullSecrets` | none | Secrets for a private registry |
+| `serviceAccount.annotations` | none | Annotations of the portal's ServiceAccount |
+| `resources` | 10m CPU, 64Mi memory, limit 512Mi | Requests and limits |
+| `podAnnotations`, `podLabels`, `nodeSelector`, `tolerations`, `affinity` | none | The usual pod settings |
+
+To install it, see **[Installing with Helm](/portal/install)**.
