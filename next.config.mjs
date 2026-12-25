@@ -7,7 +7,10 @@ const config = {
   reactStrictMode: true,
   output: 'export',
   images: { unoptimized: true },
+  // `next dev` writes an AGENTS.md otherwise, one part for each of these two.
+  agentRules: false,
   experimental: {
+    agentUpgrade: false,
     // TypeScript 7 (native/Go port) doesn't expose the compiler API Next.js's
     // built-in type checker relies on; this switches to invoking the `tsc` CLI instead.
     useTypeScriptCli: true,
