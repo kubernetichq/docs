@@ -52,6 +52,7 @@ deploy the build to https://docs.kubernetic.com/ via `wrangler deploy` (see
 `public/_redirects`, read by Cloudflare at deploy time, sends the URLs of
 earlier versions of the site (4.x, and VuePress before it) to the pages that
 cover the same thing now. Moving or removing a page means adding its old URL
-there.
+there, above the first rule with a `*`: Cloudflare gives exact rules priority
+only there.
 
 [Cloudflare Workers static assets]: https://developers.cloudflare.com/workers/static-assets/
