@@ -29,7 +29,7 @@ $arch = $env:PROCESSOR_ARCHITECTURE.ToLower()
 curl.exe -fLo "$env:LOCALAPPDATA\Microsoft\WindowsApps\kubernetic.exe" "https://github.com/kubernetichq/kubernetic/releases/latest/download/kubernetic-windows-$arch.exe"
 ```
 
-Windows finds commands in that folder by default.
+This saves it in a folder that is already on your `PATH`, so you can run `kubernetic` from any terminal.
 
   </Tab>
 </Tabs>
